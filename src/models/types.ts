@@ -4,5 +4,3 @@ export interface Message {
 	message: string;
 	createdAt: string;
 }
-
-export const messages: Message[] = [];
