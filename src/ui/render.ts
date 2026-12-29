@@ -1,5 +1,5 @@
 import type { Entry } from '../models/types.js';
-import { getEntries } from '../features/entries.js';
+import { getEntries, removeEntry } from '../features/entries.js';
 
 const entries = getEntries();
 
@@ -36,7 +36,16 @@ function createEntryCard(entry: Entry): HTMLElement {
 	deleteButton.textContent = 'Delete';
 
 	deleteButton.addEventListener('click', () => {
-		console.log('click');
+		const confirmed = window.confirm(
+			'Are you sure you want to delete the message?',
+		);
+
+		if (!confirmed) {
+			return;
+		}
+
+		removeEntry(entry.id);
+		renderApp();
 	});
 
 	entryHeader.append(deleteButton);
@@ -75,6 +84,14 @@ export function renderEntries(entryList: Entry[] = entries): void {
 
 	if (form) {
 		form.reset();
+	}
+}
+
+export function showFormError(message: string): void {
+	const error = document.querySelector('#form-error');
+
+	if (error) {
+		error.textContent = message;
 	}
 }
 

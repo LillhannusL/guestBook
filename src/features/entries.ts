@@ -23,3 +23,16 @@ export function addEntry(name: string, message: string): Entry | undefined {
 
 	return entry;
 }
+
+export function removeEntry(id: string): void {
+	const index = entries.findIndex((entry) => entry.id === id);
+
+	if (index === -1) {
+		console.log('Could not find entry');
+		return;
+	}
+
+	entries.splice(index, 1);
+
+	console.log('Removed entry');
+}
