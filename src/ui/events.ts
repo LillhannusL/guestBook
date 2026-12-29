@@ -1,36 +1,36 @@
 import { addEntry } from '../features/entries.js';
-import { renderEntries } from './render.js';
+import { renderEntries, showFormError } from './render.js';
+import { validateEntry } from '../utils/validation.js';
 
 export function initializeForm(): void {
-	//hämta form, namn, message
 	const formSection =
 		document.querySelector<HTMLFormElement>('#guestbook-form');
 	const nameInput = document.querySelector<HTMLInputElement>('#name');
 	const messageInput = document.querySelector<HTMLTextAreaElement>('#message');
 
-	//om de finns
 	if (formSection && nameInput && messageInput) {
 		formSection.addEventListener('submit', (event) => {
 			event.preventDefault();
 
-			// clear error message
+			showFormError('');
 
-			// skapa entry = addEntry
 			const name = nameInput.value.trim();
 			const message = messageInput.value.trim();
 
 			//validera
-
-			const entry = addEntry(name, message);
-
-			// om entry ej kunde skapas = meddelande
-			if (!entry) {
-				//lägg till funktion som visar felmeddelande för användaren
-				console.log('Could not create entry');
+			const validationError = validateEntry(name, message);
+			if (validationError !== null) {
+				showFormError(validationError);
 				return;
 			}
 
-			// rendera om sidan
+			const entry = addEntry(name, message);
+
+			if (!entry) {
+				showFormError('Could not create entry');
+				return;
+			}
+
 			renderEntries();
 		});
 	}
