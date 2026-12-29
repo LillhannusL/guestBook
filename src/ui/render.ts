@@ -1,33 +1,9 @@
-import type { Message } from '../models/types.js';
+import type { Entry } from '../models/types.js';
+import { getEntries } from '../features/entries.js';
 
-export const messages: Message[] = [
-	{
-		id: '1a',
-		name: 'Lisa',
-		message: 'Hello, This is a message',
-		createdAt: new Date().toISOString(),
-	},
-	{
-		id: '2a',
-		name: 'Lisa',
-		message: 'Hello, This is a message',
-		createdAt: new Date().toISOString(),
-	},
-	{
-		id: '3a',
-		name: 'Lisa',
-		message: 'Hello, This is a message',
-		createdAt: new Date().toISOString(),
-	},
-	{
-		id: '4a',
-		name: 'Lisa',
-		message: 'Hello, This is a message',
-		createdAt: new Date().toISOString(),
-	},
-];
+const entries = getEntries();
 
-function createEntryCard(entry: Message): HTMLElement {
+function createEntryCard(entry: Entry): HTMLElement {
 	const entryCard = document.createElement('li');
 	entryCard.classList.add('entry');
 
@@ -75,18 +51,33 @@ function createEntryCard(entry: Message): HTMLElement {
 	return entryCard;
 }
 
-export function renderEntries(entryList: Message[] = messages): void {
+export function renderEntries(entryList: Entry[] = entries): void {
 	const entryListElement = document.querySelector('#entry-list');
 
-	if (!entryListElement) {
+	const emptyState = document.querySelector<HTMLElement>('#empty-state');
+
+	const form = document.querySelector<HTMLFormElement>('#guestbook-form');
+
+	if (!entryListElement || !emptyState) {
 		return;
 	}
 
 	entryListElement.replaceChildren();
+
+	//Handle empty state
+	emptyState.hidden = entryList.length !== 0;
 
 	//render entryCards
 	entryList.forEach((entry) => {
 		const entryCard = createEntryCard(entry);
 		entryListElement.append(entryCard);
 	});
+
+	if (form) {
+		form.reset();
+	}
+}
+
+export function renderApp(): void {
+	renderEntries(entries);
 }

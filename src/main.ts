@@ -1,5 +1,6 @@
 // Write your TypeScript code here.
-import { renderEntries } from './ui/render.js';
-import { messages } from './ui/render.js';
+import { renderApp } from './ui/render.js';
+import { initializeForm } from './ui/events.js';
 
-renderEntries(messages);
+initializeForm();
+renderApp();
