@@ -36,3 +36,7 @@ export function removeEntry(id: string): void {
 
 	console.log('Removed entry');
 }
+
+export function getListLength(list: Entry[] = entries): number {
+	return list.length;
+}
