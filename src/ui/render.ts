@@ -1,5 +1,5 @@
 import type { Entry } from '../models/types.js';
-import { getEntries, removeEntry } from '../features/entries.js';
+import { getEntries, removeEntry, getListLength } from '../features/entries.js';
 
 const entries = getEntries();
 
@@ -64,7 +64,7 @@ export function renderEntries(entryList: Entry[] = entries): void {
 	const entryListElement = document.querySelector('#entry-list');
 
 	const emptyState = document.querySelector<HTMLElement>('#empty-state');
-
+	const entryCount = document.querySelector<HTMLElement>('#entry-count');
 	const form = document.querySelector<HTMLFormElement>('#guestbook-form');
 
 	if (!entryListElement || !emptyState) {
@@ -81,6 +81,12 @@ export function renderEntries(entryList: Entry[] = entries): void {
 		const entryCard = createEntryCard(entry);
 		entryListElement.append(entryCard);
 	});
+
+	//show number of messages
+	const count = getListLength(entries);
+	if (entryCount) {
+		entryCount.textContent = String(count);
+	}
 
 	if (form) {
 		form.reset();
