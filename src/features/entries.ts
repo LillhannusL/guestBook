@@ -1,4 +1,5 @@
 import type { Entry } from '../models/types.js';
+import { saveEntries } from '../services/storage.js';
 
 const entries: Entry[] = [];
 
@@ -19,6 +20,8 @@ export function addEntry(name: string, message: string): Entry | undefined {
 
 	entries.push(entry);
 
+	saveEntries(entries);
+
 	console.log(`Message added by: ${name}`);
 
 	return entry;
@@ -34,9 +37,16 @@ export function removeEntry(id: string): void {
 
 	entries.splice(index, 1);
 
+	saveEntries(entries);
+
 	console.log('Removed entry');
 }
 
 export function getListLength(list: Entry[] = entries): number {
 	return list.length;
+}
+
+export function initializeEntries(initialEntries: Entry[]): void {
+	entries.length = 0;
+	entries.push(...initialEntries);
 }
